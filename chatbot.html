@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Simple Chatbot</title>
+<style>
+body{font-family:Arial, sans-serif;}
+#chatbot-container{position:fixed;bottom:20px;right:20px;z-index:1000;}
+#chatbot-box{
+    width:300px;height:400px;background:white;border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);display:none;
+    flex-direction:column;overflow:hidden
+}
+#chatbot-header{
+    background:#fdd835;padding:10px;font-weight:bold;text-align:center
+}
+#chatbot-messages{flex:1;padding:10px;overflow-y:auto;font-size:14px}
+#chatbot-input{display:flex;border-top:1px solid #ddd}
+#chatbot-input input{flex:1;border:none;padding:10px}
+#chatbot-input button{border:none;background:#fdd835;padding:10px;cursor:pointer}
+#chatbot-toggle{
+    background:#fdd835;border:none;border-radius:50%;
+    width:60px;height:60px;cursor:pointer;font-size:24px
+}
+</style>
+</head>
+<body>
+
+<div id="chatbot-container">
+<button id="chatbot-toggle">💬</button>
+
+<div id="chatbot-box">
+<div id="chatbot-header">Chatbot</div>
+<div id="chatbot-messages"></div>
+
+<div id="chatbot-input">
+<input type="text" id="user-input" placeholder="Nhập tin nhắn...">
+<button onclick="sendMessage()">Gửi</button>
+</div>
+</div>
+</div>
+
+<script>
+const toggle = document.getElementById("chatbot-toggle");
+const box = document.getElementById("chatbot-box");
+const messages = document.getElementById("chatbot-messages");
+
+toggle.onclick = () => {
+    box.style.display = box.style.display === "flex" ? "none" : "flex";
+};
+
+function sendMessage(){
+    const input = document.getElementById("user-input");
+    const text = input.value.trim();
+    if(!text) return;
+
+    addMessage("Bạn", text);
+
+    setTimeout(()=>{
+        addMessage("Bot","Tôi đã nhận: " + text);
+    },500);
+
+    input.value="";
+}
+
+function addMessage(sender,text){
+    const msg=document.createElement("div");
+    msg.innerHTML="<b>"+sender+":</b> "+text;
+    messages.appendChild(msg);
+    messages.scrollTop=messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
